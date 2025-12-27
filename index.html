@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Huỳnh Anh 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at bottom, #1a0a14, #050409);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+/* ===== STAR BACKGROUND ===== */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  opacity: 0.8;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ===== HEART WRAPPER ===== */
+.heart-wrapper {
+  position: relative;
+  z-index: 10;
+}
+
+/* ===== HEART ===== */
+.heart {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  transform: rotate(-45deg);
+  animation: beat 1.2s infinite;
+  cursor: pointer;
+  box-shadow:
+    0 0 30px rgba(255,77,109,.8),
+    0 0 60px rgba(255,77,109,.6);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.heart::before { top: -80px; left: 0; }
+.heart::after { left: 80px; top: 0; }
+
+/* ===== CLICK EFFECT ===== */
+.heart.active {
+  animation: explode 0.4s ease;
+  box-shadow:
+    0 0 50px #ff8fab,
+    0 0 120px #ff4d6d,
+    0 0 200px #ffb3c6;
+}
+
+@keyframes explode {
+  0% { transform: rotate(-45deg) scale(1); }
+  30% { transform: rotate(-45deg) scale(1.25) rotate(3deg); }
+  60% { transform: rotate(-45deg) scale(1.15) rotate(-3deg); }
+  100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* ===== TEXT ===== */
+.heart-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 10px rgba(255,255,255,.9),
+    0 0 25px rgba(255,182,193,.9);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ===== HEART RAIN ===== */
+.rain-heart {
+  position: absolute;
+  color: pink;
+  font-size: 18px;
+  animation: rain linear infinite;
+}
+
+@keyframes rain {
+  from { transform: translateY(-10px); opacity: 1; }
+  to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes beat {
+  0% { transform: rotate(-45deg) scale(1); }
+  30% { transform: rotate(-45deg) scale(1.12); }
+  50% { transform: rotate(-45deg) scale(1); }
+  70% { transform: rotate(-45deg) scale(1.08); }
+  100% { transform: rotate(-45deg) scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-wrapper">
+  <div class="heart" id="heart"></div>
+  <div class="heart-text" id="text"></div>
+</div>
+
+<script>
+/* ===== STAR BACKGROUND ===== */
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.animationDelay = Math.random() * 3 + "s";
+  document.body.appendChild(s);
+}
+
+/* ===== HEART RAIN ===== */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "rain-heart";
+  h.innerHTML = "❤";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = 3 + Math.random() * 3 + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 300);
+
+/* ===== CLICK EFFECT ===== */
+const heart = document.getElementById("heart");
+heart.addEventListener("click", () => {
+  heart.classList.add("active");
+  setTimeout(() => heart.classList.remove("active"), 400);
+});
+
+/* ===== TYPING EFFECT ===== */
+const text = "Huỳnh Anh";
+const el = document.getElementById("text");
+let i = 0;
+
+function type() {
+  if (i <= text.length) {
+    el.innerHTML = text.slice(0, i);
+    i++;
+    setTimeout(type, 180);
+  }
+}
+type();
+</script>
+
+</body>
+</html>
